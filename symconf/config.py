@@ -1,5 +1,4 @@
-"""
-Primary config management abstractions
+"""Primary config management abstractions
 
 The config map is a dict mapping from config file **path names** to their
 absolute path locations. That is,
@@ -48,8 +47,7 @@ class ConfigManager:
         config_dir: str | Path | None = None,
         disable_registry: bool = False,
     ) -> None:
-        """
-        Configuration manager class
+        """Configuration manager class
 
         Parameters:
             config_dir: config parent directory housing expected files
@@ -59,7 +57,6 @@ class ConfigManager:
                 ``config_dir``. Should really only be set when using this
                 programmatically and manually supplying app settings.
         """
-
         if config_dir is None:
             config_dir = util.xdg_config_path()
 
@@ -76,15 +73,13 @@ class ConfigManager:
             self._check_registry()
 
     def _check_dirs(self) -> None:
-        """
-        Check necessary config directories for existence.
+        """Check necessary config directories for existence.
 
         Regardless of programmatic use or ``disable_registry``, we need a valid
         ``config_dir`` and it must have an ``apps/`` subdirectory (otherwise
         there are simply no files to act on, not even when manually providing
         app settings).
         """
-
         # throw error if config dir doesn't exist
         if not self.config_dir.exists():
             raise ValueError(
@@ -99,8 +94,7 @@ class ConfigManager:
             )
 
     def _check_registry(self) -> None:
-        """
-        Check the existence and format of the registry file
+        """Check the existence and format of the registry file
         ``<config_dir>/app_registry.toml``.
 
         All that's needed to pass the format check is the existence of the key
@@ -108,7 +102,6 @@ class ConfigManager:
         either incorrectly configured, or it's empty and there are no apps to
         operate on.
         """
-
         registry_path = Path(self.config_dir, "app_registry.toml")
 
         if not registry_path.exists():
@@ -131,15 +124,13 @@ class ConfigManager:
         self.app_registry = app_registry.get("app", {})
 
     def _resolve_group(self, group: str, value: str = "auto") -> str:
-        """
-        Resolve group inputs to concrete values.
+        """Resolve group inputs to concrete values.
 
         This method is mostly meant to handle values like ``auto`` which can be
         provided by the user, but need to be interpreted in the system context
         (e.g., either resolving to "any" or using the app's currently set
         option from the cache).
         """
-
         if value == "auto":
             # look group up in app cache and set to current value
             return "any"
@@ -151,8 +142,7 @@ class ConfigManager:
         to_symlink: list[tuple[Path, Path]],
         user: str | None = None,
     ) -> None:
-        """
-        Symlink paths safely from target paths to internal config paths.
+        """Symlink paths safely from target paths to internal config paths.
 
         This method upholds the consistent symlink model: target locations are
         only symlinked from if they don't exist or are already a symlink. We
@@ -165,7 +155,6 @@ class ConfigManager:
             to_symlink: path pairs to symlink, from target (external) path to
                 source (internal) path
         """
-
         links_succ = []
         links_fail = []
         for from_path, to_path in to_symlink:
@@ -224,8 +213,7 @@ class ConfigManager:
         style: str = "auto",
         **kw_groups: dict,
     ) -> tuple[dict, list[FilePart]]:
-        """
-        Find matching template files for provided template groups.
+        """Find matching template files for provided template groups.
 
         For template groups other than "scheme" and "style," this method
         performs a basic search for matching filenames in the respective group
@@ -278,7 +266,6 @@ class ConfigManager:
         you want by specifying that directly. ``get_matching_scripts()`` is
         similar in this sense.
         """
-
         scheme = self._resolve_group("scheme", scheme)
         style = self._resolve_group("style", style)
 
@@ -438,8 +425,7 @@ class ConfigManager:
         style: str = "auto",
         strict: bool = False,
     ) -> dict[str, FilePart]:
-        """
-        Get user-provided app config files that match the provided scheme and
+        """Get user-provided app config files that match the provided scheme and
         style specifications.
 
         Unique config file path names are written to the file map in order of
@@ -508,7 +494,6 @@ class ConfigManager:
         Returns:
             Dictionary
         """
-
         user_app_dir = Path(self.apps_dir, app_name, "user")
 
         paths = []
@@ -563,8 +548,7 @@ class ConfigManager:
         scheme: str = "any",
         style: str = "any",
     ) -> list[FilePart]:
-        """
-        Execute matching scripts in the app's ``call/`` directory.
+        """Execute matching scripts in the app's ``call/`` directory.
 
         Scripts need to be placed in
 
@@ -582,7 +566,6 @@ class ConfigManager:
         to design their scripts to be stackable, or they may just be
         independent.
         """
-
         app_dir = Path(self.apps_dir, app_name)
         call_dir = Path(app_dir, "call")
 
@@ -613,8 +596,7 @@ class ConfigManager:
         strict: bool = False,
         **kw_groups: dict,
     ) -> None:
-        """
-        Perform full app config update process, applying symlinks and running
+        """Perform full app config update process, applying symlinks and running
         scripts.
 
         Note that this explicitly accepts app settings to override or act in
@@ -681,7 +663,6 @@ class ConfigManager:
             style: style spec
             strict: whether to match ``scheme`` and ``style`` strictly
         """
-
         if app_settings is None:
             app_settings = self.app_registry.get(app_name, {})
 
@@ -843,13 +824,11 @@ class ConfigManager:
         script_pathname: str,
         apps: str | list[str] = "*",
     ) -> None:
-        """
-        Execute a static script-based action for a provided set of apps.
+        """Execute a static script-based action for a provided set of apps.
 
         Mostly a helper method for install and update actions, calling a static
         script name under each app's directory.
         """
-
         if apps == "*":
             # get all registered apps
             app_list = list(self.app_registry.keys())

@@ -1,5 +1,4 @@
-"""
-Generic combinatorial name-matching subsystem
+"""Generic combinatorial name-matching subsystem
 
 Config files are expected to have names matching the following spec:
 
@@ -65,8 +64,7 @@ class Matcher:
         self,
         paths: list[str | Path],
     ) -> list[FilePart]:
-        """
-        Split pathnames into parts for matching.
+        """Split pathnames into parts for matching.
 
         Pathnames should be of the format
 
@@ -77,7 +75,6 @@ class Matcher:
         where ``style`` is typically itself of the form
         ``<variant>-<palette>``.
         """
-
         file_parts = []
         for path in paths:
             try:
@@ -94,8 +91,7 @@ class Matcher:
         style: str,
         strict: bool = False,
     ) -> list[tuple[str, str]]:
-        """
-        Determine the order of concrete config pathname parts to match, given
+        """Determine the order of concrete config pathname parts to match, given
         the ``scheme`` and ``style`` inputs.
 
         There is a unique preferred match order when ``style``, ``scheme``,
@@ -103,7 +99,6 @@ class Matcher:
         given factor, it is best matched by a config file that expresses
         indifference under that factor.
         """
-
         # explicit cases are the most easily managed here, even if a little
         # redundant
         if strict:
@@ -156,8 +151,7 @@ class Matcher:
         paths: list[str | Path],
         prefix_order: list[tuple[str, str]],
     ) -> list[FilePart]:
-        """
-        Find and return FilePart matches according to the provided prefix
+        """Find and return FilePart matches according to the provided prefix
         order.
 
         The prefix order specifies all valid style-scheme combos that can be
@@ -204,7 +198,6 @@ class Matcher:
             prefix_order:
             strict:
         """
-
         file_parts = self.get_file_parts(paths)
 
         ordered_matches = []
@@ -222,8 +215,7 @@ class Matcher:
         return ordered_matches
 
     def relaxed_match(self, match_list: list[FilePart]) -> list[FilePart]:
-        """
-        Isolate the best match in a match list and find its relaxed variants.
+        """Isolate the best match in a match list and find its relaxed variants.
 
         This method allows us to use the ``match_paths()`` method for matching
         templates rather than direct user config files. In the latter case, we
@@ -250,7 +242,6 @@ class Matcher:
         stacked before using the resulting dictionary to populate config
         templates.
         """
-
         if not match_list:
             return []
 

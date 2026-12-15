@@ -4,11 +4,13 @@
 {ref}`genindex`
 {ref}`modindex`
 
+**Core modules**
+<hr>
+
 ```{eval-rst}
 .. autosummary::
    :nosignatures:
    :recursive:
-   :caption: Modules
 
     symconf.config
     symconf.reader
@@ -28,8 +30,10 @@ reference/matching
 reference/usage
 ```
 
+**README**
+<hr>
+
 ```{include} ../README.md
-:relative-docs: docs/
+:relative-docs: doc/
 :relative-images:
 ```
-

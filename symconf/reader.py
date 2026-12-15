@@ -1,6 +1,4 @@
-"""
-Simplified management for nested dictionaries
-"""
+"""Simplified management for nested dictionaries"""
 
 import copy
 import pprint

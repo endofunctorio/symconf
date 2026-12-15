@@ -1,6 +1,4 @@
-"""
-Handle job/script execution
-"""
+"""Handle job/script execution"""
 
 import stat
 import subprocess

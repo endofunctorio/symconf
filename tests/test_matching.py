@@ -7,8 +7,7 @@ cm = ConfigManager(config_dir)
 
 
 def test_matching_configs_exact() -> None:
-    """
-    Test matching exact style and scheme. Given strict mode not set (allowing
+    """Test matching exact style and scheme. Given strict mode not set (allowing
     relaxation to "none"), the order of matching should be
 
     1. (none, none)    :: none-none.aaa
@@ -32,8 +31,7 @@ def test_matching_configs_exact() -> None:
 
 
 def test_matching_configs_any_style() -> None:
-    """
-    Test matching "any" style and exact scheme. Given strict mode not set
+    """Test matching "any" style and exact scheme. Given strict mode not set
     (allowing relaxation to "none"), the order of matching should be
 
     1. (style, none)   :: none-none.aaa, test-none.aaa
@@ -57,8 +55,7 @@ def test_matching_configs_any_style() -> None:
 
 
 def test_matching_configs_any_scheme() -> None:
-    """
-    Test matching exact style and "any" scheme. Given strict mode not set
+    """Test matching exact style and "any" scheme. Given strict mode not set
     (allowing relaxation to "none"), the order of matching should be
 
     1. (none, scheme)  :: none-light.aaa & none-none.aaa
@@ -81,8 +78,7 @@ def test_matching_configs_any_scheme() -> None:
 
 
 def test_matching_scripts() -> None:
-    """
-    Test matching exact style and scheme. Given strict mode not set (allowing
+    """Test matching exact style and scheme. Given strict mode not set (allowing
     relaxation to "none"), the order of matching should be
 
     1. (none, none)    :: none-none.sh

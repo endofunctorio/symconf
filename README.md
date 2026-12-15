@@ -7,7 +7,7 @@ files.
 ## Simple example
 Below is a simple example demonstrating two system-wide theme switches:
 
-![Simple example](docs/_static/example.gif)
+![Simple example](doc/static/example.gif)
 
 This GIF shows two `symconf` calls, the first of which applies a `gruvbox` dark
 theme and the second a dark [`monobiome`][1] variant. Each call (of the form
@@ -51,12 +51,12 @@ necessary, `symconf` will also match and execute scripts to reload apps after
 updating their configuration.
 
 You can find more details on how `symconf`'s matching scheme works in
-[Matching](docs/reference/matching.md).
+[Matching](doc/reference/matching.md).
 
 # Configuring
 Before using, you must first set up your config directory to house your config
 files and give `symconf` something to act on. See
-[Configuring](docs/reference/configuring.md) for details.
+[Configuring](doc/reference/configuring.md) for details.
 
 # Installation
 The recommended way to install `symconf` is via `uv`'s "tool" subsystem, which
@@ -153,5 +153,19 @@ _factors_ that help determine a config match):
   `$CONFIG_HOME/groups/window/sharp.toml` to be used as values when filling
   templatized config files.
 
+## Authorship and AI tool use
+Provided this is an open source package, we believe users should be discerning
+and able to assess a disclosure of authorship. The source code, documentation,
+and core package design/motivation found in this repository are *virtually 100%
+human-written*, with the common exceptions of attributable, static references
+like Stack Overflow, etc. The vast majority of this project was conceived prior
+to AI software tools becoming widely viable, and relatively minor maintenance
+updates have been the only required changes in the time since, all of which
+have been written by the package maintainer.
 
-[1]: https://github.com/ologio/monobiome
+We additionally rely on `ty` for type checking and `ruff` for linting and
+formatting consistency. All published documentation (like this `README`)
+*strictly excludes* any AI-written text or summaries.
+
+
+[1]: https://github.com/endofunctorio/monobiome

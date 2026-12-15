@@ -1,6 +1,4 @@
-"""
-Support for basic config templates
-"""
+"""Support for basic config templates"""
 
 import re
 import tomllib

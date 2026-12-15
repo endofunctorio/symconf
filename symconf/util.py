@@ -8,8 +8,7 @@ from colorama.ansi import AnsiCodes
 
 
 def color_text(text: str, *colorama_args: AnsiCodes) -> str:
-    """
-    Colorama text helper function
+    """Colorama text helper function
 
     Note: we attempt to preserve expected nested behavior by only resetting the
     groups (Fore, Back, Style) affected the styles passed in. This works when
@@ -25,7 +24,6 @@ def color_text(text: str, *colorama_args: AnsiCodes) -> str:
     out" as soon as the first inner call is made (since the unconditional
     behavior just employs ``Style.RESET_ALL``).
     """
-
     # reverse map colorama Ansi codes
     resets = []
     for carg in colorama_args:
@@ -55,10 +53,7 @@ def xdg_config_path() -> Path:
 
 
 def to_tilde_path(path: Path) -> Path:
-    """
-    Abbreviate an absolute path by replacing HOME with "~", if applicable.
-    """
-
+    """Abbreviate an absolute path by replacing HOME with "~", if applicable."""
     try:
         return Path(f"~/{path.relative_to(Path.home())}")
     except ValueError:
@@ -67,7 +62,6 @@ def to_tilde_path(path: Path) -> Path:
 
 def deep_update(mapping: dict, *updating_mappings: dict) -> dict:
     """Code adapted from pydantic"""
-
     updated_mapping = mapping.copy()
     for updating_mapping in updating_mappings:
         for k, v in updating_mapping.items():

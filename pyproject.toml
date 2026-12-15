@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "symconf"
-version = "0.8.4"
+version = "0.8.5"
 description = "Local app configuration manager"
 requires-python = ">=3.12"
 authors = [
-  { name="Sam Griesemer", email="git@olog.io" },
+  { name="Sam Griesemer", email="git@ord.sh" },
 ]
 readme = "README.md"
 license = "MIT"
@@ -49,26 +49,39 @@ test = [
 ]
 
 [project.urls]
-Homepage = "https://doc.olog.io/symconf"
-Documentation = "https://doc.olog.io/symconf"
-Repository = "https://git.olog.io/olog/symconf"
-Issues = "https://git.olog.io/olog/symconf/issues"
+Homepage = "https://doc.ord.sh/symconf"
+Documentation = "https://doc.ord.sh/symconf"
+Repository = "https://git.ord.sh/efx/symconf"
+Issues = "https://git.ord.sh/efx/symconf/issues"
 
 [tool.setuptools.packages.find]
 include = ["symconf*"]
 
+[tool.pytest.ini_options]
+testpaths = ["test"]
+addopts = "--import-mode=importlib"
+pythonpath = ["."]
+
 [tool.ruff]
 line-length = 79
 
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
 [tool.ruff.lint]
-select = ["ANN", "E", "F", "UP", "B", "SIM", "I", "C4", "PERF"]
+select = ["ANN", "D", "E", "F", "UP", "B", "SIM", "I", "C4", "PERF"]
 
 [tool.ruff.lint.isort]
 length-sort = true
 order-by-type = false
 force-sort-within-sections = false
 
-[tool.ruff.format]
-quote-style = "double"
-indent-style = "space"
-docstring-code-format = true
+[tool.ruff.lint.per-file-ignores]
+"test/**" = ["S101"]
+"**/__init__.py" = ["F401"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
